@@ -20,9 +20,9 @@
         ??
     实验设备: 
         AutoDL_D (RTX 3090(24GB) * 5)、DeNVeR.26-3_new
-    Running time: ?? hours 
+    Running time: 8.010754973491032 hours 
 '''
-config_A26_03_SN_J={ # follow: config_A26_03_01I2
+config_A26_03_SN_J_old={ # follow: config_A26_03_01I2
             "decouple":{ # 解耦
                 "tag":"A26_03_SN_J",
                 "de-rigid":"1_sim",#去噪框架
@@ -196,3 +196,23 @@ config_A26_03_SN_J={ # follow: config_A26_03_01I2
             "inferenceAll": True,#False,
             "mergeMask": False,
         }
+# config_A26_03_SN_J={
+#     "name": "A26_03_SN_J.level1", #提高模型的拟合能力
+#     "precomputed": False,
+#     "noise_label":"A26_03_SN_J.rigid.level1",
+#     "input_mode": "A26_03_SN_J.rigid.non1.level1",
+#     # "norm_method": norm_calculator.calculate_mean_variance,
+#     "binarize": True,
+#     "inferenceAll": False,
+#     "mergeMask": False,
+# }
+config_A26_03_SN_J={
+    "name": "A26_03_SN_J.level2", #提高模型的拟合能力
+    "precomputed": False,
+    "noise_label":"A26_03_SN_J.rigid.level2",
+    "input_mode": "A26_03_SN_J.rigid.non1.level2",
+    # "norm_method": norm_calculator.calculate_mean_variance,
+    "binarize": True,
+    "inferenceAll": False,
+    "mergeMask": False,
+}

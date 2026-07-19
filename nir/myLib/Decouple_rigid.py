@@ -1489,10 +1489,11 @@ class Decouple_rigid(nn.Module):
                     layers[s] torch.Size([10, 128, 128, 1])
                     p["o_soft_all"][0].shape: torch.Size([128, 128, 1])
                 '''
+                end = time.time()
+                minute = (end - start)/(60)
+                print("完成逐帧推理:",'Inference time: %s minute' % minute)
                 return video_pre, layers, p
-        end = time.time()
-        minute = (end - start)/(60)
-        print("完成逐帧推理:",'Inference time: %s minute' % minute)
+        
 
     def getVideo_row(self, stage):
         print("逐行推理")
