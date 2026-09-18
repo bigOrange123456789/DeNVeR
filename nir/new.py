@@ -516,11 +516,17 @@ def startDecouple1_sim(videoId,paramPath,pathIn,outpath,config=None,inpath_custo
             mainFreeCOS(paramPath, os.path.join(outpath, tag+".rigid.main_non2"), os.path.join(outpath, tag+".mask.main_nr2"))
             check(os.path.join(outpath, tag+".mask.main_nr2"), videoId, tag+".mask.main_nr2")
         
-        
         if saveTempImg:
             save1(video_pre, tag+".recon")
-            save1(orig.cuda()/(video_pre.abs()+10**-10), tag+".recon_non")
+            save1(orig.cuda()/(video_pre.abs()+10**-10), tag+".recon_non") #流体
             save1(0.5*orig.cuda()/(video_pre.abs()+10**-10), tag+".recon_non2")
+            if saveTempImg:#从重构结果里面去除刚体
+                # print("test")
+                #重构 save1(video_pre, tag+".recon")
+                #刚体 save1(p["o_rigid_all"], tag+".rigid")
+                video_pre2=video_pre.abs()
+                video_pre2[video_pre2>1]=1
+                save1(video_pre2/(p["o_rigid_all"].abs()+10**-10), tag+".lastSoft")
 
         if SN_J:
             # for level in SN_J:

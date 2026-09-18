@@ -515,7 +515,7 @@ def main():
         #     "mergeMask": False,
         # },
     ]
-    if True: # #处理全部数据 ####
+    if False: # #处理全部数据 ####
         import yaml
         script_path = os.path.abspath(__file__)
         ROOT1 = os.path.dirname(script_path)
@@ -548,7 +548,9 @@ def main():
             # "CVAI-1264LAO50_CAU21",
 
             # "CVAI-1207LAO44_CRA29", #静止
-            "CVAI-2862RAO34_CAU6", #运动
+            # "CVAI-2862RAO34_CAU6", #运动
+
+            "CVAI-1207LAO44_CRA29"
             ]
     ''' 将视频在这里进行解耦 '''
     
