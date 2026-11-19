@@ -443,9 +443,9 @@ def startDecouple1_sim(videoId,paramPath,pathIn,outpath,config=None,inpath_custo
         video_pre, layers, p = myMain.getVideo(1)#使用局部形变
 
         # soft结果 
-        # save1(p["o_soft_all"], tag+".soft")#看一下刚体层的效果
         if NUM_soft>0 and saveTempImg:#输出全部的软体层
          if "s" in layers:
+            save1(p["o_soft_all"], tag+".soft")#看一下软体层的效果
             for i in range(len(layers["s"])):
                 save1(layers["s"][i], tag+".soft" + str(i))
             if myMain.useSoftMask:

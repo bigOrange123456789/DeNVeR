@@ -5,7 +5,7 @@
                 # "use_dynamicFeatureMask":True,#False,#True,
                 # "init_dynamicFeatureMask":1, #遮挡向量的的初始值为1
                 # "quickUpdate_dynamicFeatureMask":True,
-                "use_dynamicFeatureMask":False,#False,#True,
+                "use_dynamicFeatureMask":False,#False,#True, #控制是否使用loss_concise
                 "init_dynamicFeatureMask":1, #遮挡向量的的初始值为1
                 "quickUpdate_dynamicFeatureMask":False,
     目标：
@@ -182,6 +182,7 @@ config_A26_03_01I2_6={ # follow: config_A26_03_01I2
                 "useMask":True, #只有lossType==1的时候才有效
                 ########################
                 "de-soft":None,
+                "saveTempImg":True,
             },
             "name": "A26-03-01I2_6", #提高模型的拟合能力
             "precomputed": False,

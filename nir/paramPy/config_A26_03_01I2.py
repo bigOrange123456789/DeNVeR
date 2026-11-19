@@ -8,8 +8,12 @@
         目标达成, 勉强能够作为新的myLastMethod
         比之前的旧的myLastMethod《高迭代数A26_03_01J2》只下降了0.2%
     实验设备: 
-        AutoDL_D、DeNVeR.26-3_new
-    Running time: 14.308303010993534 hours 
+        【第一次测试】
+            AutoDL_D、DeNVeR.26-3_new
+            Running time: 14.308303010993534 hours 
+        【第二次测试】
+            AutoDL_O、DeNVeR.26-3_new
+            Running time: 预计 3*5  hours (是的)
 '''
 config_A26_03_01I2={ # follow: config_A26_03_01I
             "decouple":{ # 解耦
@@ -171,6 +175,7 @@ config_A26_03_01I2={ # follow: config_A26_03_01I
                 "useMask":True, #只有lossType==1的时候才有效
                 ########################
                 "de-soft":None,
+                "saveTempImg":True,
             },
             "name": "A26-03-01I2", #提高模型的拟合能力
             "precomputed": False,
